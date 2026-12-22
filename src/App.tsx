@@ -65,6 +65,86 @@ const QUICK_EXAMPLES: { id: string; label: string; text: string }[] = [
   },
 ];
 
+const UPCOMING_DEMO_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>CheckIT Demos</title><script src="https://cdn.tailwindcss.com"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>:root{--bg-obsidian:#000;--text-white:#FFF;--brand-mint:#32CFA0;--surface-graphite:#111513;--border-forest:#1B2420;--text-grey:#A5A5A5}html,body{height:100%;overflow:hidden}body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-obsidian);color:var(--text-white);background-image:radial-gradient(circle at 50% 0%,rgba(50,207,160,.08) 0%,transparent 55%)}.logo-text{font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:98px;letter-spacing:-3.5px;fill:var(--text-white)}@keyframes viewEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}.view-active{display:grid!important;animation:viewEnter .5s cubic-bezier(.16,1,.3,1) forwards}@keyframes slideInUp{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}.animate-msg{animation:slideInUp .5s cubic-bezier(.16,1,.3,1) forwards}@keyframes dropDown{0%{opacity:0;transform:translateY(-130%) scale(.94)}70%{opacity:1;transform:translateY(4%) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}.notif-show{display:block!important;animation:dropDown .55s cubic-bezier(.22,1,.36,1) forwards}@keyframes tickBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes tickStroke{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}.tick-badge-anim .tick-bar{transform-origin:bottom;animation:tickBar .25s cubic-bezier(.16,1,.3,1) forwards}.tick-badge-anim .tick-stroke{stroke-dasharray:90;stroke-dashoffset:90;animation:tickStroke .4s cubic-bezier(.16,1,.3,1) .15s forwards}@keyframes mintPulse{0%,100%{box-shadow:0 0 0 0 rgba(50,207,160,.6)}50%{box-shadow:0 0 0 10px rgba(50,207,160,0)}}.animate-mint-pulse{animation:mintPulse 1.4s infinite}.demo-pointer{position:absolute;width:28px;height:28px;background:rgba(50,207,160,.25);border:2px solid var(--brand-mint);border-radius:50%;pointer-events:none;z-index:50;transform:translate(-50%,-50%) scale(0);transition:top .65s cubic-bezier(.22,1,.36,1),left .65s cubic-bezier(.22,1,.36,1),transform .2s ease,background .2s ease}.demo-pointer.active{transform:translate(-50%,-50%) scale(1)}.demo-pointer.clicking{transform:translate(-50%,-50%) scale(.68);background:rgba(50,207,160,.65)}@keyframes scanGlow{0%{background-position:-200% 0}100%{background-position:200% 0}}.is-scanning{background:linear-gradient(90deg,#111513 20%,rgba(50,207,160,.26) 50%,#111513 80%)!important;background-size:200% 100%!important;animation:scanGlow .95s linear infinite!important}.stage-3d{perspective:1400px}.phone-3d{transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(7deg) rotateZ(1.5deg);transition:transform .7s cubic-bezier(.16,1,.3,1);animation:floatTilt 6s ease-in-out infinite}.phone-3d:hover{animation-play-state:paused;transform:rotateY(-3deg) rotateX(2deg) rotateZ(0) scale(1.02)}@keyframes floatTilt{0%,100%{transform:translateY(0) rotateY(-16deg) rotateX(7deg) rotateZ(1.5deg)}50%{transform:translateY(-8px) rotateY(-12deg) rotateX(5deg) rotateZ(.5deg)}}.mac-3d{transform-style:preserve-3d;transform:rotateY(10deg) rotateX(5deg) rotateZ(-1deg);transition:transform .7s cubic-bezier(.16,1,.3,1);animation:macFloat 7s ease-in-out infinite}.mac-3d:hover{animation-play-state:paused;transform:rotateY(2deg) rotateX(1deg) rotateZ(0) scale(1.015)}@keyframes macFloat{0%,100%{transform:translateY(0) rotateY(10deg) rotateX(5deg) rotateZ(-1deg)}50%{transform:translateY(-8px) rotateY(7deg) rotateX(3deg) rotateZ(0)}}@keyframes extZoom{0%{transform:scale(1)}35%{transform:scale(1.45);box-shadow:0 0 0 8px rgba(50,207,160,.4)}100%{transform:scale(1.08);box-shadow:0 0 0 0 rgba(50,207,160,0)}}.ext-zoom{animation:extZoom .65s cubic-bezier(.22,1,.36,1) forwards}@keyframes popIn{0%{opacity:0;transform:scale(.88) translateY(-10px)}70%{opacity:1;transform:scale(1.02) translateY(2px)}100%{opacity:1;transform:scale(1) translateY(0)}}.pop-in{animation:popIn .45s cubic-bezier(.22,1,.36,1) forwards}.switch-tab{transition:all .3s cubic-bezier(.16,1,.3,1)}.switch-tab.is-active{background-color:var(--brand-mint);color:#000;box-shadow:0 4px 20px rgba(50,207,160,.35)}</style></head><body class="h-screen w-screen flex flex-col items-center justify-center px-6 sm:px-10 py-5 gap-6 overflow-hidden">
+<nav class="inline-flex items-center p-1.5 rounded-full bg-[#111513] border border-[#1B2420] shadow-2xl shrink-0">
+  <button id="tab-mobile" type="button" class="switch-tab is-active px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">Mobile Keyboard</button>
+  <button id="tab-mac" type="button" class="switch-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#A5A5A5] hover:text-white flex items-center gap-2 cursor-pointer">Mac Browser Extension</button>
+</nav>
+<main id="demo-mobile" class="view-active w-full max-w-5xl flex-1 min-h-0 grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 items-center">
+  <div class="flex flex-col items-start text-left space-y-4">
+    <svg class="h-11 sm:h-12 w-auto overflow-visible" viewBox="0 0 460 120"><defs><clipPath id="cbh"><rect x="260" y="18" width="95" height="79"/></clipPath></defs><text class="logo-text" x="34" y="96">Chec</text><text class="logo-text" x="348" y="96">IT</text><polygon fill="#FFF" points="301,67 319,67 344,96 322,96"/><g clip-path="url(#cbh)"><rect fill="#32CFA0" x="275" y="42" width="17.5" height="55"/><line fill="none" stroke="#32CFA0" stroke-width="17.5" x1="281" y1="98" x2="344" y2="12"/></g></svg>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Message Scanner</h1>
+    <p class="text-sm sm:text-[15px] text-[#A5A5A5] max-w-md leading-relaxed">Spot phishing links and scam messages right from your keyboard before you click. Tap once to scan suspicious texts and get instant protection.</p>
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      <a href="#" onclick="return false;" class="px-6 py-2.5 rounded-full bg-[#32CFA0] text-black text-sm font-semibold hover:brightness-110 transition shadow-[0_10px_30px_-8px_rgba(50,207,160,0.45)]">Get it now</a>
+      <button id="replay-btn" type="button" class="px-5 py-2.5 text-sm font-medium text-[#A5A5A5] hover:text-white bg-[#111513] border border-[#1B2420] rounded-full transition cursor-pointer">Replay Demo</button>
+    </div>
+  </div>
+  <div class="stage-3d flex items-center justify-center h-full min-h-0">
+    <div class="phone-3d relative w-full max-w-[275px] h-[470px] bg-[#0a0d0b] rounded-[36px] p-2 border border-[#1B2420] shadow-[35px_45px_90px_-15px_rgba(0,0,0,.95),0_25px_70px_-15px_rgba(50,207,160,.2)] flex flex-col">
+      <div id="phone-screen" class="relative w-full h-full bg-black rounded-[28px] overflow-hidden flex flex-col justify-between">
+        <div id="demo-pointer" class="demo-pointer"></div>
+        <div id="checkit-notif" class="hidden absolute top-3 left-3 right-3 z-40 bg-[#111513]/95 backdrop-blur-md border border-red-500/40 rounded-2xl p-3 shadow-2xl"><div class="flex items-start gap-2.5"><div id="mobile-alert-tick" class="w-8 h-8 rounded-xl bg-[#32CFA0]/15 border border-[#32CFA0]/40 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 80 80" fill="none"><rect class="tick-bar" fill="#32CFA0" x="14" y="28" width="13" height="38"/><line class="tick-stroke" stroke="#32CFA0" stroke-width="13" x1="18" y1="67" x2="68" y2="10"/></svg></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between"><span class="text-[11px] font-semibold text-white">CheckIT Alert</span><span class="text-[9px] text-[#A5A5A5]">now</span></div><p class="text-[11px] text-red-400 font-medium mt-0.5">Phishing scam detected</p></div></div></div>
+        <div class="flex-1 flex flex-col justify-between p-4 pt-5">
+          <div class="flex items-center justify-between pb-2.5 border-b border-[#1B2420]"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-[#111513] border border-[#1B2420] flex items-center justify-center text-[10px] text-[#A5A5A5] font-semibold">?</div><div><div class="text-xs font-medium text-white">Unknown</div><div class="text-[9px] text-[#A5A5A5]">SMS Message</div></div></div><span class="text-[10px] text-[#A5A5A5]">9:41</span></div>
+          <div class="flex-1 flex flex-col justify-end py-2"><div id="scam-msg" class="hidden flex flex-col items-start max-w-[92%]"><div id="scam-msg-bubble" class="bg-[#111513] border border-[#1B2420] rounded-2xl rounded-tl-sm px-3 py-2 text-[11px] text-[#E5E5E5] leading-relaxed"><span class="font-semibold text-white">Bank Alert:</span> Your account is locked. Verify now: <span class="text-[#32CFA0] underline">http://bit.ly/sec-login</span></div><span class="text-[9px] text-[#A5A5A5] mt-1 ml-1">Just now</span></div></div>
+        </div>
+        <div class="bg-[#0b0e0c] border-t border-[#1B2420] px-2 pt-2 pb-3 select-none space-y-1.5">
+          <div class="flex items-center justify-between bg-[#111513] border border-[#1B2420] rounded-xl px-2.5 py-1.5"><svg class="h-3.5 w-auto overflow-visible" viewBox="0 0 460 120"><text class="logo-text" x="34" y="96">Chec</text><text class="logo-text" x="348" y="96">IT</text><polygon fill="#FFF" points="301,67 319,67 344,96 322,96"/><rect fill="#32CFA0" x="275" y="42" width="17.5" height="55"/><line stroke="#32CFA0" stroke-width="17.5" x1="281" y1="98" x2="344" y2="12"/></svg><button id="check-btn" type="button" class="px-3 py-1 rounded-full bg-[#32CFA0] text-black text-[10px] font-semibold cursor-pointer">Check</button></div>
+          <div class="flex gap-1"><div class="flex-1 h-5 bg-[#111513] rounded"></div><div class="flex-1 h-5 bg-[#111513] rounded"></div><div class="flex-1 h-5 bg-[#111513] rounded"></div><div class="flex-1 h-5 bg-[#111513] rounded"></div><div class="flex-1 h-5 bg-[#111513] rounded"></div></div>
+          <div class="flex gap-1 px-2"><div class="flex-1 h-5 bg-[#111513] rounded"></div><div class="flex-1 h-5 bg-[#111513] rounded"></div><div class="flex-1 h-5 bg-[#111513] rounded"></div><div class="flex-1 h-5 bg-[#111513] rounded"></div></div>
+          <div class="flex gap-1"><div class="w-10 h-5 bg-[#111513] rounded"></div><div class="flex-1 h-5 bg-[#111513] rounded"></div><div class="w-12 h-5 bg-[#1B2420] rounded"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<section id="demo-mac" class="hidden w-full max-w-5xl flex-1 min-h-0 grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 items-center">
+  <div class="flex flex-col items-start text-left space-y-4">
+    <svg class="h-11 sm:h-12 w-auto overflow-visible" viewBox="0 0 460 120"><text class="logo-text" x="34" y="96">Chec</text><text class="logo-text" x="348" y="96">IT</text><polygon fill="#FFF" points="301,67 319,67 344,96 322,96"/><rect fill="#32CFA0" x="275" y="42" width="17.5" height="55"/><line stroke="#32CFA0" stroke-width="17.5" x1="281" y1="98" x2="344" y2="12"/></svg>
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Browser Extension</h2>
+    <p class="text-sm sm:text-[15px] text-[#A5A5A5] max-w-md leading-relaxed">Catch fake news alerts and malicious update popups directly on your Mac browser. Click the CheckIT tick to verify any page in one second.</p>
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      <a href="#" onclick="return false;" class="px-6 py-2.5 rounded-full bg-[#32CFA0] text-black text-sm font-semibold hover:brightness-110 transition shadow-[0_10px_30px_-8px_rgba(50,207,160,0.45)]">Add to Browser</a>
+      <button id="replay-mac-btn" type="button" class="px-5 py-2.5 text-sm font-medium text-[#A5A5A5] hover:text-white bg-[#111513] border border-[#1B2420] rounded-full transition cursor-pointer">Replay Demo</button>
+    </div>
+  </div>
+  <div class="stage-3d flex items-center justify-center h-full min-h-0">
+    <div class="mac-3d relative w-full max-w-[460px] bg-[#0b0e0c] rounded-2xl border border-[#1B2420] shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-3.5 py-2.5 bg-[#111513] border-b border-[#1B2420]">
+        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/80"></span><span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80"></span><span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]/80"></span></div>
+        <div class="flex-1 bg-[#0a0d0b] border border-[#1B2420] rounded-lg px-2.5 py-1 text-[10px] text-[#A5A5A5] truncate"><span class="text-red-400">⚠</span> breaking-news-update.xyz/alert</div>
+        <button id="mac-ext-btn" type="button" class="w-7 h-7 rounded-lg bg-[#0a0d0b] border border-[#32CFA0]/50 flex items-center justify-center cursor-pointer"><svg class="w-4 h-4" viewBox="0 0 80 80" fill="none"><rect fill="#32CFA0" x="14" y="28" width="13" height="38"/><line stroke="#32CFA0" stroke-width="13" x1="18" y1="67" x2="68" y2="10"/></svg></button>
+      </div>
+      <div class="relative h-[280px] bg-[#060807] p-5 flex flex-col justify-between overflow-hidden">
+        <div class="space-y-2 opacity-60"><div class="h-3 w-28 bg-[#1B2420] rounded"></div><div class="h-4 w-4/5 bg-[#1B2420] rounded"></div><div class="h-3 w-full bg-[#111513] rounded"></div></div>
+        <div id="mac-scam-popup" class="bg-[#111513] border border-[#1B2420] rounded-xl p-3.5 max-w-[270px]"><div class="text-[11px] font-semibold text-white">Urgent System Update Available</div><p class="text-[10px] text-[#A5A5A5] mt-1">Download <span class="text-[#32CFA0] underline">update-patch.dmg</span> to continue.</p><div class="mt-2 inline-block px-3 py-1 rounded bg-white/10 text-[10px] text-white">Install Update</div></div>
+        <div id="mac-ext-alert" class="hidden absolute top-3 right-3 z-30 w-[220px] bg-[#111513]/95 border border-red-500/45 rounded-2xl p-3 shadow-2xl"><div class="flex items-start gap-2.5"><div id="mac-alert-tick" class="w-8 h-8 rounded-lg bg-[#32CFA0]/15 border border-[#32CFA0]/50 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 80 80" fill="none"><rect class="tick-bar" fill="#32CFA0" x="14" y="28" width="13" height="38"/><line class="tick-stroke" stroke="#32CFA0" stroke-width="13" x1="18" y1="67" x2="68" y2="10"/></svg></div><div><div class="text-[11px] font-semibold text-white">CheckIT Extension</div><p class="text-[10px] text-red-400 font-medium mt-0.5">Fake update • Scam site</p></div></div></div>
+        <div id="mac-pointer" class="demo-pointer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+const tabMobile=document.getElementById('tab-mobile'),tabMac=document.getElementById('tab-mac'),demoMobile=document.getElementById('demo-mobile'),demoMac=document.getElementById('demo-mac');
+let currentDemo='mobile',autoSwitchTimer=null,timers=[],macTimers=[];
+function startAutoSwitch(){clearTimeout(autoSwitchTimer);autoSwitchTimer=setTimeout(()=>switchDemo(currentDemo==='mobile'?'mac':'mobile'),10000)}
+function switchDemo(t){currentDemo=t;if(t==='mobile'){tabMobile.classList.add('is-active');tabMobile.classList.remove('text-[#A5A5A5]');tabMac.classList.remove('is-active');tabMac.classList.add('text-[#A5A5A5]');demoMac.classList.remove('view-active');demoMac.classList.add('hidden');demoMobile.classList.remove('hidden');demoMobile.classList.add('view-active');clearMacTimers();runDemo()}else{tabMac.classList.add('is-active');tabMac.classList.remove('text-[#A5A5A5]');tabMobile.classList.remove('is-active');tabMobile.classList.add('text-[#A5A5A5]');demoMobile.classList.remove('view-active');demoMobile.classList.add('hidden');demoMac.classList.remove('hidden');demoMac.classList.add('view-active');clearTimers();runMacDemo()}startAutoSwitch()}
+tabMobile.onclick=()=>switchDemo('mobile');tabMac.onclick=()=>switchDemo('mac');
+const scamMsg=document.getElementById('scam-msg'),scamMsgBubble=document.getElementById('scam-msg-bubble'),checkBtn=document.getElementById('check-btn'),checkitNotif=document.getElementById('checkit-notif'),mobileAlertTick=document.getElementById('mobile-alert-tick'),pointer=document.getElementById('demo-pointer'),phoneScreen=document.getElementById('phone-screen');
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function resetDemo(){clearTimers();scamMsg.classList.add('hidden');scamMsg.classList.remove('animate-msg');scamMsgBubble.classList.remove('is-scanning','border-red-500/60');scamMsgBubble.classList.add('border-[#1B2420]');checkitNotif.classList.remove('notif-show');checkitNotif.classList.add('hidden');mobileAlertTick.classList.remove('tick-badge-anim');checkBtn.classList.remove('animate-mint-pulse');checkBtn.textContent='Check';pointer.classList.remove('active','clicking');pointer.style.top='50%';pointer.style.left='50%'}
+function triggerScan(){checkBtn.classList.remove('animate-mint-pulse');checkBtn.textContent='Checking...';scamMsgBubble.classList.add('is-scanning');timers.push(setTimeout(()=>{scamMsgBubble.classList.remove('is-scanning','border-[#1B2420]');scamMsgBubble.classList.add('border-red-500/60');checkBtn.textContent='Check';checkitNotif.classList.remove('hidden');checkitNotif.classList.add('notif-show');mobileAlertTick.classList.add('tick-badge-anim')},1150))}
+function runDemo(){resetDemo();timers.push(setTimeout(()=>{scamMsg.classList.remove('hidden');scamMsg.classList.add('animate-msg')},400));timers.push(setTimeout(()=>checkBtn.classList.add('animate-mint-pulse'),1050));timers.push(setTimeout(()=>{const s=phoneScreen.getBoundingClientRect(),b=checkBtn.getBoundingClientRect();pointer.style.left=(s.width>0?(b.left-s.left+b.width/2)+'px':'82%');pointer.style.top=(s.width>0?(b.top-s.top+b.height/2)+'px':'72%');pointer.classList.add('active')},1500));timers.push(setTimeout(()=>{pointer.classList.add('clicking');triggerScan()},2250));timers.push(setTimeout(()=>pointer.classList.remove('active','clicking'),2550))}
+checkBtn.onclick=()=>{if(!scamMsg.classList.contains('hidden')){clearTimers();pointer.classList.remove('active','clicking');triggerScan()}};document.getElementById('replay-btn').onclick=runDemo;
+const macExtBtn=document.getElementById('mac-ext-btn'),macExtAlert=document.getElementById('mac-ext-alert'),macAlertTick=document.getElementById('mac-alert-tick'),macScamPopup=document.getElementById('mac-scam-popup'),macPointer=document.getElementById('mac-pointer');
+function clearMacTimers(){macTimers.forEach(clearTimeout);macTimers=[]}
+function resetMacDemo(){clearMacTimers();macExtAlert.classList.add('hidden');macExtAlert.classList.remove('pop-in');macAlertTick.classList.remove('tick-badge-anim');macExtBtn.classList.remove('ext-zoom','animate-mint-pulse');macScamPopup.classList.remove('border-red-500/60','is-scanning');macScamPopup.classList.add('border-[#1B2420]');macPointer.classList.remove('active','clicking');macPointer.style.left='45%';macPointer.style.top='65%'}
+function runMacDemo(){resetMacDemo();macTimers.push(setTimeout(()=>macExtBtn.classList.add('animate-mint-pulse'),500));macTimers.push(setTimeout(()=>{macPointer.style.left='93%';macPointer.style.top='6%';macPointer.classList.add('active')},1050));macTimers.push(setTimeout(()=>{macPointer.classList.add('clicking');macExtBtn.classList.remove('animate-mint-pulse');macExtBtn.classList.add('ext-zoom');macScamPopup.classList.add('is-scanning')},1750));macTimers.push(setTimeout(()=>macPointer.classList.remove('active','clicking'),2050));macTimers.push(setTimeout(()=>{macScamPopup.classList.remove('is-scanning','border-[#1B2420]');macScamPopup.classList.add('border-red-500/60');macExtAlert.classList.remove('hidden');macExtAlert.classList.add('pop-in');macAlertTick.classList.add('tick-badge-anim')},2550))}
+macExtBtn.onclick=runMacDemo;document.getElementById('replay-mac-btn').onclick=runMacDemo;
+window.onload=()=>{runDemo();startAutoSwitch()};
+</script></body></html>`;
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [splashFading, setSplashFading] = useState(false);
@@ -988,35 +1068,42 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[85vh] rounded-[28px] glass-card flex flex-col overflow-hidden border border-white/[0.1] shadow-2xl"
+            className={`relative w-full max-h-[90vh] rounded-[28px] glass-card flex flex-col overflow-hidden border border-white/[0.1] shadow-2xl transition-all duration-300 ${
+              infoModal === 'upcoming' ? 'max-w-6xl w-[96vw]' : 'max-w-2xl'
+            }`}
           >
-            <div className="p-5 border-b border-white/[0.08] flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-bold text-white">
-                  {infoModal === 'privacy'
-                    ? 'Privacy Policy'
-                    : infoModal === 'devs'
-                      ? 'Core Team'
-                      : 'Coming Soon to Check It'}
-                </h3>
-                <p className="text-xs text-[#8E8E93] mt-0.5">
-                  {infoModal === 'privacy'
-                    ? 'How Check It handles your messages and screenshots'
-                    : infoModal === 'devs'
-                      ? 'Dharmaraja College, Kandy'
-                      : 'Planned expansions beyond Stage 01'}
-                </p>
+            {infoModal !== 'upcoming' ? (
+              <div className="p-5 border-b border-white/[0.08] flex items-center justify-between gap-4">
+                <div>
+                  <h3 className="text-lg font-bold text-white">
+                    {infoModal === 'privacy' ? 'Privacy Policy' : 'Core Team'}
+                  </h3>
+                  <p className="text-xs text-[#8E8E93] mt-0.5">
+                    {infoModal === 'privacy'
+                      ? 'How Check It handles your messages and screenshots'
+                      : 'Dharmaraja College, Kandy'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setInfoModal(null)}
+                  className="w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] text-white flex items-center justify-center cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
+            ) : (
               <button
                 type="button"
                 onClick={() => setInfoModal(null)}
-                className="w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] text-white flex items-center justify-center cursor-pointer"
+                className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-white/[0.18] backdrop-blur-md border border-white/[0.14] text-white flex items-center justify-center text-lg leading-none transition-colors cursor-pointer"
+                aria-label="Close"
               >
-                <X className="w-4 h-4" />
+                ×
               </button>
-            </div>
+            )}
 
-            <div className="p-5 overflow-y-auto">
+            <div className={infoModal === 'upcoming' ? 'p-0 overflow-hidden' : 'p-5 overflow-y-auto'}>
               {infoModal === 'privacy' && (
                 <div className="space-y-3 text-xs leading-relaxed text-[#AEAEB2]">
                   <div className="text-[11px] font-medium text-[#8E8E93]">Effective 22 December 2026</div>
@@ -1156,30 +1243,12 @@ export default function App() {
               )}
 
               {infoModal === 'upcoming' && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {[
-                    {
-                      title: 'Chrome Extension',
-                      desc: 'Warns you right inside your browser before you click a phishing link or type into a fake bank login.',
-                    },
-                    {
-                      title: 'Mobile Overlay App',
-                      desc: 'A lightweight floating scanner on smartphones to check SMS, WhatsApp, and payment screens on top of any app.',
-                    },
-                    {
-                      title: 'Messaging Assistant',
-                      desc: 'Forward any suspicious text, link, or screenshot to our WhatsApp/Telegram assistant for an instant check.',
-                    },
-                  ].map((item) => (
-                    <div key={item.title} className="p-4 rounded-2xl glass-inset space-y-2 border border-white/[0.06]">
-                      <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#32CFA0]/15 text-[#32CFA0]">
-                        Planned
-                      </span>
-                      <div className="text-sm font-bold text-white">{item.title}</div>
-                      <p className="text-xs text-[#AEAEB2] leading-relaxed">{item.desc}</p>
-                    </div>
-                  ))}
-                </div>
+                <iframe
+                  title="CheckIT Interactive Scam Detection Demos"
+                  className="w-full h-[82vh] max-h-[680px] min-h-[540px] border-0 bg-black block"
+                  scrolling="no"
+                  srcDoc={UPCOMING_DEMO_HTML}
+                />
               )}
             </div>
           </div>
