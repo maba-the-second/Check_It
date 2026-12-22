@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    background-color: #000000;
+    color: #f5f5f7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.011em;
+  }
+}
+
+/* Subtle Apple-style ambient spotlight */
+.ambient-bg {
+  background:
+    radial-gradient(950px 460px at 50% -18%, rgba(50, 207, 160, 0.12), transparent 65%),
+    radial-gradient(600px 360px at 85% 20%, rgba(48, 209, 88, 0.05), transparent 60%),
+    #000000;
+}
+
+/* Frosted glass card surface */
+.glass-card {
+  background: rgba(28, 28, 30, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-inset {
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Google AI Studio-style dual 20% orbiting glow line on focus */
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes orbitGlow {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+.composer-shell {
+  position: relative;
+  border-radius: 29px;
+  padding: 1.5px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.composer-shell::before,
+.composer-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    rgba(50, 207, 160, 0) 0deg,
+    #32cfa0 36deg,
+    rgba(50, 207, 160, 0) 72deg,
+    transparent 180deg,
+    #6ee7c3 216deg,
+    rgba(50, 207, 160, 0) 252deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.composer-shell::after {
+  filter: blur(10px);
+  inset: -1px;
+}
+
+.is-typing .composer-shell::before,
+.is-typing .composer-shell::after,
+.composer-shell:focus-within::before,
+.composer-shell:focus-within::after {
+  opacity: 1;
+  animation: orbitGlow 4.2s linear infinite;
+}
+
+.is-typing .composer-shell,
+.composer-shell:focus-within {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+}
+
+.focus-dim-target {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-typing .focus-dim-header {
+  opacity: 0.28;
+  filter: blur(0.4px);
+}
+
+.is-typing .focus-dim-hero {
+  opacity: 0.25;
+  transform: translateY(-6px) scale(0.985);
+}
+
+/* Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.reveal-up {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes morphIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(16px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+.morph-view {
+  animation: morphIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stepPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(50, 207, 160, 0.4);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 12px rgba(50, 207, 160, 0);
+  }
+}
+.step-active-icon {
+  animation: stepPulse 1.3s ease-in-out infinite;
+}
+
+.risk-ring-progress {
+  transition: stroke-dashoffset 1.05s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+}
+
+/* Message Evidence X-Ray highlights */
+.xray-span {
+  cursor: pointer;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  border-bottom: 1.5px solid transparent;
+}
+.xray-span-high {
+  background-color: rgba(255, 69, 58, 0.16);
+  color: #ff8a80;
+  border-bottom-color: #ff453a;
+}
+.xray-span-high:hover,
+.xray-span-high.active {
+  background-color: rgba(255, 69, 58, 0.3);
+}
+.xray-span-med {
+  background-color: rgba(255, 214, 10, 0.15);
+  color: #ffe566;
+  border-bottom-color: #ffd60a;
+}
+.xray-span-med:hover,
+.xray-span-med.active {
+  background-color: rgba(255, 214, 10, 0.28);
+}
+.xray-span-low {
+  background-color: rgba(50, 207, 160, 0.16);
+  color: #6ee7c3;
+  border-bottom-color: #32cfa0;
+}
+.xray-span-low:hover,
+.xray-span-low.active {
+  background-color: rgba(50, 207, 160, 0.28);
+}
+
+/* CheckIT Animated Logo Styles */
+.logo-text {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 98px;
+  letter-spacing: -3.5px;
+  fill: #ffffff;
+}
+.check-vertical {
+  fill: #32cfa0;
+  transform-origin: top center;
+  opacity: 0;
+}
+.check-diag {
+  fill: none;
+  stroke: #32cfa0;
+  stroke-width: 17.5;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+}
+.k-leg {
+  fill: #ffffff;
+  opacity: 0;
+  transform: translate(-10px, -10px);
+}
+.text-chec {
+  opacity: 0;
+  transform: translateX(28px);
+}
+.text-it {
+  opacity: 0;
+  transform: translateX(-28px);
+}
+.tagline-wrap {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.animate .check-vertical {
+  animation: drawVertical 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+.animate .check-diag {
+  animation: drawDiag 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+}
+.animate .k-leg {
+  animation: revealKLeg 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+}
+.animate .text-chec {
+  animation: slideInChec 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+.animate .text-it {
+  animation: slideInIT 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+.animate-tagline {
+  animation: revealTagline 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.1s forwards;
+}
+@keyframes drawVertical {
+  0% {
+    opacity: 1;
+    transform: scaleY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@keyframes drawDiag {
+  0% {
+    stroke-dashoffset: 140;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes revealKLeg {
+  0% {
+    opacity: 0;
+    transform: translate(-8px, -8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes slideInChec {
+  0% {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideInIT {
+  0% {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes revealTagline {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clean subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .glass-card,
+  .glass-inset {
+    background: #ffffff !important;
+    border-color: #dddddd !important;
+    box-shadow: none !important;
+    color: #111111 !important;
+  }
+}
