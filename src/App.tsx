@@ -42,6 +42,29 @@ const FRIENDLY_SIGNAL_LABELS: Record<string, string> = {
   MALFORMED_URL: 'Broken or Unusual Link',
 };
 
+const QUICK_EXAMPLES: { id: string; label: string; text: string }[] = [
+  {
+    id: 'bank',
+    label: 'Bank Alert',
+    text: 'Your account is closing due to suspicious activity. Confirm your PIN at http://combank-secure.verify-login.xyz/auth to keep it active.',
+  },
+  {
+    id: 'job',
+    label: 'Fake Job Offer',
+    text: 'Hi! We saw your profile and want to offer a part-time remote job paying LKR 8,000/day. Message us on Telegram via https://t.me/hr_fast_onboarding to start.',
+  },
+  {
+    id: 'parcel',
+    label: 'SL Post Fee',
+    text: 'SL Post: Your parcel is held due to unpaid customs fee of LKR 450. Pay now at https://slpost-clearance.xyz/pay',
+  },
+  {
+    id: 'otp',
+    label: 'Legitimate OTP',
+    text: 'Your bank OTP is 482910. Do not share this code with anyone. If you did not request it, call your bank or visit https://www.sampath.lk/help',
+  },
+];
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [splashFading, setSplashFading] = useState(false);
@@ -68,6 +91,7 @@ export default function App() {
   });
 
   const [toast, setToast] = useState<string | null>(null);
+  const [showExamples, setShowExamples] = useState(false);
   const [infoModal, setInfoModal] = useState<InfoModalType>(null);
   const [showDirectory, setShowDirectory] = useState(false);
   const [dirSearch, setDirSearch] = useState('');
@@ -419,7 +443,7 @@ export default function App() {
                 Think before you click.
               </h1>
               <p className="text-[15px] sm:text-[17px] text-[#8E8E93] font-normal">
-                {t.step1Desc}
+                Paste a suspicious SMS, link, email, or drop a screenshot.
               </p>
             </div>
 
@@ -455,7 +479,7 @@ export default function App() {
                 )}
 
                 <textarea
-                  rows={3}
+                  rows={2}
                   maxLength={4000}
                   value={inputText}
                   onFocus={() => setIsTyping(true)}
@@ -467,12 +491,12 @@ export default function App() {
                       void runScan();
                     }
                   }}
-                  placeholder={t.placeholder}
+                  placeholder="Type your scam message, link, or anything..."
                   className="w-full resize-none bg-transparent text-[15px] sm:text-base text-white placeholder:text-[#636366] focus:outline-none px-2 py-1 leading-relaxed"
                 />
 
                 <div className="flex items-center justify-between pt-3 mt-1.5 border-t border-white/[0.08]">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2">
                     <input
                       ref={fileInputRef}
                       id="screenshot-upload"
@@ -491,16 +515,20 @@ export default function App() {
                     >
                       <Plus className="w-4 h-4" />
                     </label>
-                    <span className="text-[11px] text-[#636366] hidden sm:inline">
-                      Drop or Ctrl+V screenshot • {inputText.length}/4000
-                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowExamples((v) => !v)}
+                      className="px-3.5 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[#AEAEB2] hover:text-white text-xs font-medium transition-all active:scale-[0.96] cursor-pointer"
+                    >
+                      Try examples
+                    </button>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => void runScan()}
-                    disabled={!inputText.trim() && !imageBase64}
-                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#32CFA0] hover:bg-[#3CE0AE] disabled:opacity-40 disabled:cursor-not-allowed text-black text-[13px] font-semibold transition-all active:scale-[0.95] shadow-[0_4px_16px_rgba(50,207,160,0.28)] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#32CFA0] hover:bg-[#3CE0AE] text-black text-[13px] font-semibold transition-all active:scale-[0.95] shadow-[0_4px_16px_rgba(50,207,160,0.28)] cursor-pointer"
                   >
                     <Check className="w-4 h-4 stroke-[2.6]" />
                     <span>Analyse</span>
@@ -508,6 +536,25 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {showExamples && (
+              <div className="w-full mt-4 flex flex-wrap justify-center gap-2 reveal-up">
+                {QUICK_EXAMPLES.map((ex) => (
+                  <button
+                    key={ex.id}
+                    type="button"
+                    onClick={() => {
+                      setInputText(ex.text);
+                      setShowExamples(false);
+                      void runScan(ex.text, null, null);
+                    }}
+                    className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-xs font-medium text-[#D1D1D6] hover:text-white transition-all active:scale-[0.96] cursor-pointer"
+                  >
+                    {ex.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
         )}
 
@@ -971,23 +1018,96 @@ export default function App() {
 
             <div className="p-5 overflow-y-auto">
               {infoModal === 'privacy' && (
-                <div className="p-4 rounded-2xl glass-inset space-y-2.5 text-xs leading-relaxed text-[#AEAEB2]">
-                  <p>
-                    <strong className="text-white">No Permanent Storage:</strong> Messages and screenshots you paste
-                    into Check It are analysed in real time and are never saved in a database.
-                  </p>
-                  <p>
-                    <strong className="text-white">Local-First Rules:</strong> URL breakdown and English, Sinhala,
-                    Singlish &amp; Tamil checks run directly in your browser before any AI request.
-                  </p>
-                  <p>
-                    <strong className="text-white">No Account Needed:</strong> Use Check It anonymously without signing
-                    up or sharing personal phone numbers.
-                  </p>
-                  <p>
-                    <strong className="text-white">Safety Tip:</strong> Always hide real bank account numbers or
-                    passwords before uploading sensitive screenshots.
-                  </p>
+                <div className="space-y-3 text-xs leading-relaxed text-[#AEAEB2]">
+                  <div className="text-[11px] font-medium text-[#8E8E93]">Effective 22 December 2026</div>
+
+                  <div className="p-3.5 rounded-2xl bg-[#FFD60A]/10 border border-[#FFD60A]/30 space-y-1">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#FFD60A]">
+                      Remove Private Details Before You Scan
+                    </div>
+                    <p className="text-[#F5F5F7]">
+                      Hide PINs, OTPs, passwords, card and account numbers, and ID numbers, especially in screenshots.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl glass-inset space-y-3">
+                    <div>
+                      <h4 className="font-semibold text-white mb-0.5">1. What we process</h4>
+                      <p>
+                        The messages, links and screenshots you submit. These may contain names, phone numbers, account
+                        details or other personal information, about you or other people. We use them only to check for
+                        scams and show you a report.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-white mb-0.5">2. AI analysis</h4>
+                      <p>
+                        When you tap Analyse, your text and any screenshot are sent to Google’s Gemini API, which may
+                        process them outside Sri Lanka. On Google’s free service, Google may use this content and the
+                        responses to improve its products, and human reviewers may read it. Google’s own terms apply.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-white mb-0.5">3. Storage</h4>
+                      <p>
+                        Checkit has no user database and does not save your scans. The report stays in the page until
+                        you reload or close it. Google, and our hosting provider, may keep data or logs under their own
+                        policies.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-white mb-0.5">4. Other services</h4>
+                      <p>
+                        Checkit loads Tailwind CSS from its delivery network and fonts from Google Fonts. These
+                        providers receive technical details such as your IP address and browser type.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-white mb-0.5">5. Cookies and accounts</h4>
+                      <p>
+                        No account is needed. Checkit’s own code sets no cookies, uses no browser storage and runs no
+                        analytics.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-white mb-0.5">6. Copies you make</h4>
+                      <p>
+                        Copied warnings, JSON exports and PDFs stay on your device unless you share them. A JSON export
+                        includes the full message text.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-white mb-0.5">7. Your choices</h4>
+                      <p>
+                        You can choose not to submit anything. To ask about your data or raise a concern, contact us.
+                        We handle personal data with regard to Sri Lanka’s Personal Data Protection Act, No. 9 of 2022,
+                        as amended.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-white mb-0.5">8. Young users</h4>
+                      <p>
+                        If you are under 18, ask a parent, guardian or teacher before submitting a message that
+                        contains personal details.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-white mb-0.5">9. Changes</h4>
+                      <p>We will update the date above whenever this policy changes.</p>
+                    </div>
+
+                    <div className="pt-2 border-t border-white/[0.08] text-white font-medium">
+                      Contact: <span className="text-[#32CFA0]">dulajbandara28@gmail.com</span>
+                    </div>
+                  </div>
                 </div>
               )}
 
